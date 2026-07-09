@@ -5,10 +5,10 @@ GoogleTest correctness suite, a latency/throughput benchmark harness, and
 pybind11 bindings for strategy research in Python.
 
 ```
-throughput   2.6 M ops/s        latency p50    247 ns
-trades/run   ~1 M (2M-op flow)  latency p99    1.5 µs
+throughput   5.4 M ops/s        latency p50    125 ns
+trades/run   ~1 M (2M-op flow)  latency p99    1.4 µs
 ```
-*(single vCPU cloud container, gcc 13, -O3 — see [Benchmarks](#benchmarks))*
+*(Apple M-series, Apple clang,  -O3 — see [Benchmarks](#benchmarks))*
 
 ## Why this exists
 
@@ -73,14 +73,14 @@ through the touch, 10% market orders, 20% cancels of random live orders.
 All randomness is pre-generated outside the timed loop, so the benchmark
 measures the engine — not the RNG.
 
-| Metric              | Result (1 vCPU container, gcc 13) |
-|---------------------|-----------------------------------|
-| Throughput          | **2.62 M ops/s**                  |
-| Latency p50         | 247 ns                            |
-| Latency p90         | 722 ns                            |
-| Latency p99         | 1.55 µs                           |
-| Latency p99.9       | 4.3 µs                            |
-| Trades generated    | 989k                              |
+| Metric              | Apple M-series (clang) | 1 vCPU container (gcc 13) |
+|---------------------|------------------------|---------------------------|
+| Throughput          | **5.42 M ops/s**       | 2.62 M ops/s              |
+| Latency p50         | 125 ns                 | 247 ns                    |
+| Latency p90         | 541 ns                 | 722 ns                    |
+| Latency p99         | 1.38 µs                | 1.55 µs                   |
+| Latency p99.9       | 2.0 µs                 | 4.3 µs                    |
+| Trades generated    | ~988k                  | ~989k                     |
 
 ```bash
 ./build/orderbook_bench 2000000
